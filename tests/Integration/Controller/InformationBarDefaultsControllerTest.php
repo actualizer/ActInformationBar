@@ -65,7 +65,7 @@ class InformationBarDefaultsControllerTest extends TestCase
     }
 
     /**
-     * Proves the route is actually reachable over HTTP (i.e. routes.xml wires the
+     * Proves the route is actually reachable over HTTP (i.e. routes.php wires the
      * attribute-routed controller into the router) and that the JSON payload has the
      * shape the admin service expects: a "defaults" map containing every styling key,
      * plus a "timezone" string.
