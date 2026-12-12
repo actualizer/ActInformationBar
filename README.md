@@ -140,8 +140,8 @@ without attributes. Everything else is removed on save; the admin warns before s
 `<` or `>` stays as it is. Emojis (including combined ones) are allowed. Button text and
 button title are plain text: tags are stripped there.
 
-Known limit: size notations such as "<S> bis <XL>" look like tags (`<S>` becomes strikethrough,
-`<XL>` is removed). Write "(S) bis (XL)" instead.
+Known limit: size notations such as `<S> bis <XL>` look like tags (`<S>` becomes strikethrough,
+`<XL>` is removed). Write `(S) bis (XL)` instead.
 
 #### Countdown
 
