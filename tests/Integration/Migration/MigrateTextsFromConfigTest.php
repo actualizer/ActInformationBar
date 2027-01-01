@@ -7,6 +7,7 @@ use Doctrine\DBAL\Connection;
 use PHPUnit\Framework\TestCase;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Test\TestCaseBase\IntegrationTestBehaviour;
+use Shopware\Core\Framework\Test\TestCaseBase\KernelLifecycleManager;
 use Shopware\Core\Framework\Test\TestCaseBase\KernelTestBehaviour;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\Test\TestDefaults;
@@ -15,6 +16,27 @@ class MigrateTextsFromConfigTest extends TestCase
 {
     use IntegrationTestBehaviour;
     use KernelTestBehaviour;
+
+    /**
+     * The migration runs before `name` exists. DDL commits implicitly, so the column is
+     * removed outside the transaction that wraps each test.
+     */
+    public static function setUpBeforeClass(): void
+    {
+        self::sharedConnection()->executeStatement('ALTER TABLE `act_information_bar` DROP COLUMN `name`');
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        self::sharedConnection()->executeStatement(
+            'ALTER TABLE `act_information_bar` ADD COLUMN `name` VARCHAR(255) NOT NULL DEFAULT "" AFTER `sales_channel_id`, FORCE'
+        );
+    }
+
+    private static function sharedConnection(): Connection
+    {
+        return KernelLifecycleManager::getKernel()->getContainer()->get(Connection::class);
+    }
 
     public function testCopiesGlobalConfiguredMessageIntoTranslation(): void
     {

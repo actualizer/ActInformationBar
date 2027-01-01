@@ -11,6 +11,8 @@ use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Plugin\Context\ActivateContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Shopware\Storefront\Framework\Asset\AssetRegistrationService;
 use Symfony\Component\HttpKernel\KernelInterface;
 
@@ -74,6 +76,47 @@ class ActInformationBar extends Plugin
     {
         parent::activate($activateContext);
         $this->compileTheme();
+    }
+
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        parent::uninstall($uninstallContext);
+
+        if ($uninstallContext->keepUserData()) {
+            return;
+        }
+
+        $connection = $this->container?->get(Connection::class);
+        $systemConfig = $this->container?->get(SystemConfigService::class);
+        if (!$connection instanceof Connection || !$systemConfig instanceof SystemConfigService) {
+            throw new \RuntimeException('The information bar data could not be removed: required services are missing.');
+        }
+
+        $connection->executeStatement('DROP TABLE IF EXISTS `act_information_bar_translation`');
+        $connection->executeStatement('DROP TABLE IF EXISTS `act_information_bar`');
+
+        $this->deleteSettings($connection, $systemConfig);
+    }
+
+    /**
+     * Shopware only removes keys listed in config.xml, which neither the defaults nor the settings from before 1.5.0 are.
+     */
+    private function deleteSettings(Connection $connection, SystemConfigService $systemConfig): void
+    {
+        $rows = $connection->fetchAllAssociative(
+            'SELECT `configuration_key`, LOWER(HEX(`sales_channel_id`)) AS `sales_channel_id`
+             FROM `system_config`
+             WHERE `configuration_key` LIKE \'ActInformationBar.%\''
+        );
+
+        foreach ($rows as $row) {
+            $salesChannelId = $row['sales_channel_id'];
+
+            $systemConfig->delete(
+                (string) $row['configuration_key'],
+                is_string($salesChannelId) ? $salesChannelId : null
+            );
+        }
     }
 
     /**

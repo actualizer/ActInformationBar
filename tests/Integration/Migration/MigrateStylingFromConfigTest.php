@@ -114,7 +114,7 @@ class MigrateStylingFromConfigTest extends TestCase
             ['ActInformationBar.defaults.backgroundColor']
         );
 
-        self::assertCount(1, $rows, 'Re-running the migration must update the existing defaults row, not duplicate it');
+        self::assertCount(1, $rows, 'Re-running the migration must leave the existing defaults row alone, not duplicate it');
         self::assertStringContainsString('#abcdef', (string) $rows[0]['configuration_value']);
     }
 

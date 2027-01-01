@@ -92,7 +92,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-text-color"
                             :label="$tc('actInformationBar.detail.textColorLabel')"
-                            :model-value="defaults.textColor"
+                            :model-value="defaults.textColor ?? ''"
                             @update:model-value="onFieldInput('textColor', $event)"
                         />
                         {% endblock %}
@@ -101,7 +101,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-background-color"
                             :label="$tc('actInformationBar.detail.backgroundColorLabel')"
-                            :model-value="defaults.backgroundColor"
+                            :model-value="defaults.backgroundColor ?? ''"
                             @update:model-value="onFieldInput('backgroundColor', $event)"
                         />
                         {% endblock %}
@@ -168,7 +168,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-text-color"
                             :label="$tc('actInformationBar.detail.buttonTextColorLabel')"
-                            :model-value="defaults.buttonTextColor"
+                            :model-value="defaults.buttonTextColor ?? ''"
                             @update:model-value="onFieldInput('buttonTextColor', $event)"
                         />
                         {% endblock %}
@@ -177,7 +177,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-text-color-hover"
                             :label="$tc('actInformationBar.detail.buttonTextColorHoverLabel')"
-                            :model-value="defaults.buttonTextColorHover"
+                            :model-value="defaults.buttonTextColorHover ?? ''"
                             @update:model-value="onFieldInput('buttonTextColorHover', $event)"
                         />
                         {% endblock %}
@@ -190,7 +190,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-border-color"
                             :label="$tc('actInformationBar.detail.buttonBorderColorLabel')"
-                            :model-value="defaults.buttonBorderColor"
+                            :model-value="defaults.buttonBorderColor ?? ''"
                             @update:model-value="onFieldInput('buttonBorderColor', $event)"
                         />
                         {% endblock %}
@@ -199,7 +199,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-border-color-hover"
                             :label="$tc('actInformationBar.detail.buttonBorderColorHoverLabel')"
-                            :model-value="defaults.buttonBorderColorHover"
+                            :model-value="defaults.buttonBorderColorHover ?? ''"
                             @update:model-value="onFieldInput('buttonBorderColorHover', $event)"
                         />
                         {% endblock %}
@@ -231,7 +231,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-background-color"
                             :label="$tc('actInformationBar.detail.buttonBackgroundColorLabel')"
-                            :model-value="defaults.buttonBackgroundColor"
+                            :model-value="defaults.buttonBackgroundColor ?? ''"
                             @update:model-value="onFieldInput('buttonBackgroundColor', $event)"
                         />
                         {% endblock %}
@@ -240,7 +240,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-button-background-color-hover"
                             :label="$tc('actInformationBar.detail.buttonBackgroundColorHoverLabel')"
-                            :model-value="defaults.buttonBackgroundColorHover"
+                            :model-value="defaults.buttonBackgroundColorHover ?? ''"
                             @update:model-value="onFieldInput('buttonBackgroundColorHover', $event)"
                         />
                         {% endblock %}
@@ -256,7 +256,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-countdown-color"
                             :label="$tc('actInformationBar.detail.countdownColorLabel')"
-                            :model-value="defaults.countdownColor"
+                            :model-value="defaults.countdownColor ?? ''"
                             @update:model-value="onFieldInput('countdownColor', $event)"
                         />
                         {% endblock %}
@@ -265,7 +265,7 @@
                         <mt-colorpicker
                             name="sw-field--act-information-bar-default-countdown-label-color"
                             :label="$tc('actInformationBar.detail.countdownLabelColorLabel')"
-                            :model-value="defaults.countdownLabelColor"
+                            :model-value="defaults.countdownLabelColor ?? ''"
                             @update:model-value="onFieldInput('countdownLabelColor', $event)"
                         />
                         {% endblock %}

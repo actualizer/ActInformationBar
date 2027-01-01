@@ -82,8 +82,9 @@ class Migration1787000100MigrateStylingFromConfig extends MigrationStep
      */
     private function writeBar(Connection $connection, ?string $salesChannelId, array $values): void
     {
+        // Only bars that were never migrated or edited have an empty name.
         $barId = $connection->fetchOne(
-            'SELECT `id` FROM `act_information_bar` WHERE `sales_channel_id` <=> ?',
+            'SELECT `id` FROM `act_information_bar` WHERE `sales_channel_id` <=> ? AND `name` = ""',
             [$salesChannelId === null ? null : Uuid::fromHexToBytes($salesChannelId)]
         );
 
@@ -138,19 +139,14 @@ class Migration1787000100MigrateStylingFromConfig extends MigrationStep
             $configurationKey = 'ActInformationBar.defaults.' . $configKey;
             $configurationValue = json_encode(['_value' => $values[$configKey]], JSON_THROW_ON_ERROR);
 
-            // MySQL never treats two NULLs as equal in a unique index, so ON DUPLICATE KEY
-            // UPDATE cannot detect an existing row here and would insert a duplicate instead.
+            // MySQL never treats two NULLs as equal in a unique index, so INSERT IGNORE
+            // cannot detect an existing row here and would insert a duplicate instead.
             $existingId = $connection->fetchOne(
                 'SELECT `id` FROM `system_config` WHERE `configuration_key` = ? AND `sales_channel_id` <=> ?',
                 [$configurationKey, $salesChannelIdBytes]
             );
 
             if ($existingId !== false) {
-                $connection->executeStatement(
-                    'UPDATE `system_config` SET `configuration_value` = ? WHERE `id` = ?',
-                    [$configurationValue, $existingId]
-                );
-
                 continue;
             }
 

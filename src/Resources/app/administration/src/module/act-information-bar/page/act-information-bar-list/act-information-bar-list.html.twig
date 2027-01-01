@@ -26,13 +26,16 @@
 
     <template #content>
         <div class="act-information-bar-list__content">
+            {# 6.7.0 has no mt-empty-state and renders only the slot; the component ignores it. #}
             <mt-empty-state
                 v-if="!isLoading && !total"
                 :centered="true"
                 :headline="$tc('actInformationBar.list.emptyTitle')"
                 :description="$tc('actInformationBar.list.emptySubline')"
                 icon="regular-megaphone"
-            />
+            >
+                {{ $tc('actInformationBar.list.emptyTitle') }}
+            </mt-empty-state>
 
             <sw-entity-listing
                 v-else

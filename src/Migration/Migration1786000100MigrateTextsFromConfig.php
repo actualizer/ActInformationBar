@@ -23,6 +23,12 @@ class Migration1786000100MigrateTextsFromConfig extends MigrationStep
 
     public function update(Connection $connection): void
     {
+        // The column comes with a later migration: this is a reinstall on a kept table whose
+        // texts were migrated before, and the legacy settings may hold outdated ones.
+        if ($this->columnExists($connection, 'act_information_bar', 'name')) {
+            return;
+        }
+
         $now = (new \DateTime())->format('Y-m-d H:i:s.v');
 
         foreach ($this->collectConfiguredTexts($connection) as $salesChannelId => $texts) {
